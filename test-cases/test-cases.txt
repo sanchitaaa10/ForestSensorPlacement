@@ -1,0 +1,100 @@
+# Forest Sensor Placement (Case Study No. 78) - Test Cases
+
+# ============================================================
+# VALID TEST CASES
+# ============================================================
+
+# Test Case 1: Normal Case (Simple Chain Tree - Dry Run Example)
+# Input:
+# 3
+# 5 4 6
+# 2
+# 1 2
+# 2 3
+# Expected: Selected Sites = [1, 3], Maximum Benefit = 11
+
+# Test Case 2: Star-Shaped Tree (Demonstrates Greedy Failure)
+# Input:
+# 5
+# 10 3 4 2 5
+# 4
+# 1 2
+# 1 3
+# 1 4
+# 1 5
+# Expected: Selected Sites = [2, 3, 4, 5], Maximum Benefit = 14
+
+# Test Case 3: Boundary Case (Single Node Tree)
+# Input:
+# 1
+# 42
+# 0
+# Expected: Selected Sites = [1], Maximum Benefit = 42
+
+# Test Case 4: Balanced Multi-Level Tree
+# Input:
+# 7
+# 10 20 15 5 8 12 7
+# 6
+# 1 2
+# 1 3
+# 2 4
+# 2 5
+# 3 6
+# 3 7
+# Expected: Selected Sites = [1, 4, 5, 6, 7], Maximum Benefit = 42
+
+# Test Case 5: Negative Benefit Case (All Site Benefits Negative)
+# Input:
+# 4
+# -5 -3 -8 -2
+# 3
+# 1 2
+# 1 3
+# 2 4
+# Expected: Selected Sites = [], Maximum Benefit = 0
+
+# Test Case 6: Boundary Case (Large 64-bit Values & Tie-Breaking)
+# Input:
+# 2
+# 10000000000 10000000000
+# 1
+# 1 2
+# Expected: Selected Sites = [2], Maximum Benefit = 10000000000
+
+# ============================================================
+# INVALID INPUT TEST CASES (Expected Validation Rejection)
+# ============================================================
+
+# Invalid Case 1: Invalid Vertex Number (vertex 5 out of range 1..3)
+# 3
+# 1 2 3
+# 2
+# 1 2
+# 2 5
+
+# Invalid Case 2: Incorrect Edge Count (E=2 for V=4, expected 3)
+# 4
+# 1 2 3 4
+# 2
+# 1 2
+# 2 3
+
+# Invalid Case 3: Disconnected Graph (site 1 isolated; 2-3-4 form triangle)
+# 4
+# 1 2 3 4
+# 3
+# 2 3
+# 3 4
+# 2 4
+
+# Invalid Case 4: Cycle in Graph (1-2-3-1 cycle connected to root 1)
+# 4
+# 1 2 3 4
+# 3
+# 1 2
+# 2 3
+# 1 3
+
+# Invalid Case 5: Invalid Number of Nodes (V = 0)
+# 0

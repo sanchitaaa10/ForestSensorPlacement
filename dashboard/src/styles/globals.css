@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #110a06;
+    color: #dfcdba;
+    font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+.bg-topo-grid {
+  background-image:
+    radial-gradient(circle at 20% 0%, rgba(245, 158, 11, 0.08), transparent 44%),
+    radial-gradient(circle at 82% 8%, rgba(74, 222, 128, 0.06), transparent 42%),
+    linear-gradient(to right, rgba(223, 205, 186, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(223, 205, 186, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+}
+
+.glass-panel {
+  background: rgba(27, 17, 11, 0.92);
+  border: 1px solid rgba(223, 205, 186, 0.14);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.glass-panel-bright {
+  background: linear-gradient(145deg, rgba(42, 27, 18, 0.96), rgba(27, 17, 11, 0.96));
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #110a06;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(223, 205, 186, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 158, 11, 0.55);
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.animate-signal-ring {
+  animation: pulse-ring 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+@keyframes dash-travel {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.animate-dash-travel {
+  animation: dash-travel 1.2s linear infinite;
+}
