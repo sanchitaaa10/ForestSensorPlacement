@@ -60,6 +60,33 @@ export function ForestTerrain({ graph, treeDensity, seed }: ForestTerrainProps) 
     return geom;
   }, []);
 
+  // Terrain-following square grid lines (avoids flat gridHelper clipping through hills)
+  const terrainGridGeometry = useMemo(() => {
+    const half = 65;
+    const step = 2.5;
+    const subStep = 1.25;
+    const pts: number[] = [];
+
+    for (let x = -half; x <= half; x += step) {
+      for (let z = -half; z < half; z += subStep) {
+        const zNext = Math.min(half, z + subStep);
+        pts.push(x, getTerrainHeight(x, z) + 0.05, z);
+        pts.push(x, getTerrainHeight(x, zNext) + 0.05, zNext);
+      }
+    }
+    for (let z = -half; z <= half; z += step) {
+      for (let x = -half; x < half; x += subStep) {
+        const xNext = Math.min(half, x + subStep);
+        pts.push(x, getTerrainHeight(x, z) + 0.05, z);
+        pts.push(xNext, getTerrainHeight(xNext, z) + 0.05, z);
+      }
+    }
+
+    const geom = new THREE.BufferGeometry();
+    geom.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+    return geom;
+  }, []);
+
   // Generate realistic instanced pine trees avoiding direct collision with sensor clearings
   const { trees, rocks } = useMemo(() => {
     const rng = createSeededRng(seed + 42);
@@ -203,8 +230,10 @@ export function ForestTerrain({ graph, treeDensity, seed }: ForestTerrainProps) 
         <meshStandardMaterial vertexColors roughness={0.94} metalness={0.04} />
       </mesh>
 
-      {/* Subtle nighttime forest grid */}
-      <gridHelper args={[130, 52, '#284d30', '#386342']} position={[0, 0.06, 0]} />
+      {/* Terrain-following nighttime forest grid (hugs every hill cleanly) */}
+      <lineSegments geometry={terrainGridGeometry}>
+        <lineBasicMaterial color="#2f5a38" transparent opacity={0.48} />
+      </lineSegments>
 
       {/* Instanced Trunks */}
       <instancedMesh key={`trunk-${trees.length}`} ref={trunkRef} args={[undefined, undefined, trees.length]} castShadow receiveShadow>

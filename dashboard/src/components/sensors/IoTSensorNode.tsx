@@ -156,13 +156,13 @@ export function IoTSensorNode({
       {/* Animated concentric wireless signal rings */}
       {(isActiveSensor || isProcessing) && (
         <>
-          <mesh ref={wave1Ref} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.16, 0]}>
+          <mesh ref={wave1Ref} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.28, 0]}>
             <ringGeometry args={[0.88, 1.0, 48]} />
-            <meshBasicMaterial color={color} transparent opacity={0.45} side={THREE.DoubleSide} />
+            <meshBasicMaterial color={color} transparent opacity={0.45} side={THREE.DoubleSide} depthWrite={false} />
           </mesh>
-          <mesh ref={wave2Ref} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.17, 0]}>
+          <mesh ref={wave2Ref} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.3, 0]}>
             <ringGeometry args={[0.88, 1.0, 48]} />
-            <meshBasicMaterial color={color} transparent opacity={0.35} side={THREE.DoubleSide} />
+            <meshBasicMaterial color={color} transparent opacity={0.35} side={THREE.DoubleSide} depthWrite={false} />
           </mesh>
         </>
       )}
@@ -170,13 +170,14 @@ export function IoTSensorNode({
       {/* Semi-transparent coverage radius sphere & ground disc */}
       {displayCoverage && (
         <group>
-          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.12, 0]}>
+          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.24, 0]}>
             <circleGeometry args={[coverageRadius, 48]} />
             <meshBasicMaterial
               color={color}
               transparent
-              opacity={status === 'conflict' ? 0.3 : 0.24}
+              opacity={status === 'conflict' ? 0.28 : 0.22}
               side={THREE.DoubleSide}
+              depthWrite={false}
             />
           </mesh>
           <mesh ref={domeRef} position={[0, 0.2, 0]}>
